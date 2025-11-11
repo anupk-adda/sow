@@ -1,0 +1,81 @@
+{
+  "service": "ACRA Registry Mock",
+  "description": "Mock data for Accounting and Corporate Regulatory Authority (Singapore)",
+  "companies": [
+    {
+      "uen": "202100001A",
+      "name": "Pacific Holdings Pte Ltd",
+      "status": "Active",
+      "type": "Private Limited Company",
+      "incorporation_date": "2010-03-15",
+      "registered_address": "1 Marina Boulevard, #20-01, Singapore 018989",
+      "paid_up_capital": "SGD 10,000,000",
+      "directors": [
+        {
+          "name": "Alexander Chen",
+          "nationality": "Singapore",
+          "appointment_date": "2010-03-15",
+          "status": "Active"
+        },
+        {
+          "name": "Sarah Tan",
+          "nationality": "Singapore",
+          "appointment_date": "2015-06-01",
+          "status": "Active"
+        }
+      ],
+      "shareholders": [
+        {
+          "name": "Alexander Chen",
+          "shares": 6500000,
+          "percentage": 65.0
+        },
+        {
+          "name": "Investment Holdings Ltd",
+          "shares": 3500000,
+          "percentage": 35.0
+        }
+      ],
+      "business_activities": [
+        "Investment holding companies",
+        "Management consultancy services",
+        "Real estate development"
+      ],
+      "last_updated": "2024-01-10"
+    },
+    {
+      "uen": "201500002B",
+      "name": "Tech Innovations Pte Ltd",
+      "status": "Active",
+      "type": "Private Limited Company",
+      "incorporation_date": "2015-08-20",
+      "registered_address": "10 Anson Road, #15-10, Singapore 079903",
+      "paid_up_capital": "SGD 5,000,000",
+      "directors": [
+        {
+          "name": "Alexander Chen",
+          "nationality": "Singapore",
+          "appointment_date": "2015-08-20",
+          "status": "Active"
+        }
+      ],
+      "shareholders": [
+        {
+          "name": "Pacific Holdings Pte Ltd",
+          "shares": 4000000,
+          "percentage": 80.0
+        },
+        {
+          "name": "Alexander Chen",
+          "shares": 1000000,
+          "percentage": 20.0
+        }
+      ],
+      "business_activities": [
+        "Software development",
+        "IT consulting"
+      ],
+      "last_updated": "2024-01-10"
+    }
+  ]
+}

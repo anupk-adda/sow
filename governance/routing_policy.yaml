@@ -1,0 +1,126 @@
+# SoW Verification Routing Policy
+# Defines criteria for baseline vs enhanced verification pathways
+
+version: "1.0"
+effective_date: "2024-01-01"
+review_date: "2024-12-31"
+
+# Baseline Verification Thresholds
+baseline_threshold:
+  risk_score_max: 0.25
+  adverse_media_hits: 0
+  sanctions_matches: 0
+  pep_status: false
+  document_completeness_min: 0.90
+
+# Enhanced Verification Triggers
+enhance_on:
+  - condition: "risk_score > 0.25"
+    reason: "Risk score exceeds baseline threshold"
+    priority: "high"
+  
+  - condition: "adverse_media_hits > 0"
+    reason: "Adverse media findings detected"
+    priority: "high"
+  
+  - condition: "sanctions_matches > 0"
+    reason: "Sanctions list match found"
+    priority: "critical"
+  
+  - condition: "pep_match == true"
+    reason: "Politically Exposed Person identified"
+    priority: "high"
+  
+  - condition: "doc_mismatch > 1"
+    reason: "Multiple document inconsistencies"
+    priority: "medium"
+  
+  - condition: "acra_verification == 'FAILED'"
+    reason: "Company registration verification failed"
+    priority: "high"
+  
+  - condition: "transaction_amount > 10000000"
+    reason: "High-value transaction threshold exceeded"
+    priority: "medium"
+
+# Actions by Pathway
+actions:
+  baseline:
+    - "auto-classify-documents"
+    - "extract-entities"
+    - "verify-external-sources"
+    - "calculate-risk-score"
+    - "generate-narrative"
+    - "auto-approve"
+    - "generate-report"
+    - "archive-case"
+  
+  enhanced:
+    - "auto-classify-documents"
+    - "extract-entities"
+    - "verify-external-sources"
+    - "calculate-risk-score"
+    - "deep-background-check"
+    - "generate-narrative"
+    - "HITL-review"
+    - "client-query"
+    - "senior-approval"
+    - "generate-report"
+    - "archive-case"
+
+# Approval Authority
+approval_authority:
+  baseline:
+    level: "system"
+    requires_human: false
+    auto_approve: true
+  
+  enhanced:
+    level: "senior_analyst"
+    requires_human: true
+    auto_approve: false
+    escalation_threshold: 48  # hours
+
+# SLA (Service Level Agreement)
+sla:
+  baseline:
+    target_completion: "30 minutes"
+    max_completion: "2 hours"
+  
+  enhanced:
+    target_completion: "48 hours"
+    max_completion: "5 business days"
+
+# Audit Requirements
+audit:
+  retention_period: "7 years"
+  immutable_log: true
+  hash_chain: true
+  export_formats: ["json", "csv", "pdf"]
+
+# Compliance Checks
+compliance_checks:
+  - "AML_POLICY"
+  - "KYC_REQUIREMENTS"
+  - "SOW_DOCUMENTATION"
+  - "DATA_RETENTION"
+  - "PRIVACY_COMPLIANCE"
+  - "SANCTIONS_SCREENING"
+  - "PEP_SCREENING"
+
+# Notification Rules
+notifications:
+  baseline_approved:
+    recipients: ["case_owner", "compliance_team"]
+    method: "email"
+  
+  enhanced_required:
+    recipients: ["case_owner", "senior_analyst", "compliance_manager"]
+    method: ["email", "dashboard_alert"]
+  
+  sanctions_match:
+    recipients: ["compliance_manager", "legal_team", "mlro"]
+    method: ["email", "sms", "dashboard_alert"]
+    priority: "critical"
+
+# Made with Bob

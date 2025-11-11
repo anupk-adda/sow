@@ -1,0 +1,30 @@
+{
+  "name": "sow-verification-demo",
+  "version": "1.0.0",
+  "description": "Agentic Automation Factory - Source of Wealth Verification Demo",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "orchestrator"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../orchestrator && npm install",
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:orchestrator\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:orchestrator": "cd orchestrator && npm run dev",
+    "build": "npm run build:frontend && npm run build:orchestrator",
+    "build:frontend": "cd frontend && npm run build",
+    "build:orchestrator": "cd orchestrator && npm run build",
+    "test": "npm run test:frontend && npm run test:orchestrator",
+    "test:frontend": "cd frontend && npm test",
+    "test:orchestrator": "cd orchestrator && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

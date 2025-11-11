@@ -1,0 +1,51 @@
+{
+  "name": "document_classifier",
+  "version": "1.0",
+  "description": "Classify financial documents for SoW verification",
+  "model": "granite-small",
+  "parameters": {
+    "max_new_tokens": 100,
+    "temperature": 0.1,
+    "top_p": 0.9
+  },
+  "system": "You are a document classification system. Analyze the document name and content to determine its type. Be precise and confident in your classification.",
+  "template": "Document Name: {{document_name}}\n\nClassify this document into one of the following categories:\n- TAX_RETURN: Tax returns, income tax documents\n- BANK_STATEMENT: Bank statements, account summaries\n- SHARE_SALE_AGREEMENT: Share purchase agreements, equity sale documents\n- TRUST_DEED: Trust deeds, trust agreements\n- PROPERTY_RECORD: Property ownership records, title deeds\n- OTHER: Any other document type\n\nProvide your response in JSON format:\n{\n  \"type\": \"DOCUMENT_TYPE\",\n  \"confidence_0_1\": 0.0-1.0,\n  \"reasoning\": \"brief explanation\"\n}",
+  "output_format": "json",
+  "guardrails": {
+    "profile": "compliance-default",
+    "pii_redaction": false,
+    "jailbreak_detection": true
+  },
+  "examples": [
+    {
+      "input": {
+        "document_name": "Tax Return YA2023.pdf"
+      },
+      "output": {
+        "type": "TAX_RETURN",
+        "confidence_0_1": 0.97,
+        "reasoning": "Document name explicitly mentions 'Tax Return' with year assessment"
+      }
+    },
+    {
+      "input": {
+        "document_name": "UOB Bank Statement Q4 2023.pdf"
+      },
+      "output": {
+        "type": "BANK_STATEMENT",
+        "confidence_0_1": 0.95,
+        "reasoning": "Document name contains bank name (UOB) and 'Bank Statement'"
+      }
+    },
+    {
+      "input": {
+        "document_name": "Share Purchase Agreement - Pacific Holdings.pdf"
+      },
+      "output": {
+        "type": "SHARE_SALE_AGREEMENT",
+        "confidence_0_1": 0.92,
+        "reasoning": "Document name indicates share purchase agreement"
+      }
+    }
+  ]
+}

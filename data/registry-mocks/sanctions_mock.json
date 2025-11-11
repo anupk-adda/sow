@@ -1,0 +1,60 @@
+{
+  "service": "Sanctions Screening Mock",
+  "description": "Mock data for sanctions list screening (OFAC, UN, EU, MAS)",
+  "lists": [
+    {
+      "name": "OFAC SDN List",
+      "source": "US Office of Foreign Assets Control",
+      "last_updated": "2024-01-15",
+      "total_entries": 12500
+    },
+    {
+      "name": "UN Consolidated List",
+      "source": "United Nations Security Council",
+      "last_updated": "2024-01-12",
+      "total_entries": 8900
+    },
+    {
+      "name": "EU Sanctions List",
+      "source": "European Union",
+      "last_updated": "2024-01-10",
+      "total_entries": 6700
+    },
+    {
+      "name": "MAS Sanctions List",
+      "source": "Monetary Authority of Singapore",
+      "last_updated": "2024-01-14",
+      "total_entries": 4200
+    }
+  ],
+  "screening_results": {
+    "Alexander Chen": {
+      "name": "Alexander Chen",
+      "search_date": "2024-01-15",
+      "matches": [],
+      "status": "CLEAR",
+      "confidence": 0.99,
+      "fuzzy_matches": [],
+      "notes": "No matches found in any sanctions lists"
+    },
+    "Pacific Holdings Pte Ltd": {
+      "name": "Pacific Holdings Pte Ltd",
+      "search_date": "2024-01-15",
+      "matches": [],
+      "status": "CLEAR",
+      "confidence": 0.99,
+      "fuzzy_matches": [],
+      "notes": "No matches found in any sanctions lists"
+    }
+  },
+  "sample_sanctioned_entities": [
+    {
+      "name": "Sanctioned Entity Example",
+      "type": "Individual",
+      "lists": ["OFAC", "UN"],
+      "reason": "Terrorism financing",
+      "date_added": "2020-05-15",
+      "note": "This is sample data for demonstration only"
+    }
+  ]
+}

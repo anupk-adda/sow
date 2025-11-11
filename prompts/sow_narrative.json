@@ -1,0 +1,46 @@
+{
+  "name": "sow_narrative",
+  "version": "1.0",
+  "description": "Generate comprehensive Source of Wealth narrative for compliance review",
+  "model": "granite-instruct-v3",
+  "parameters": {
+    "max_new_tokens": 600,
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "repetition_penalty": 1.1
+  },
+  "system": "You are a compliance analyst specializing in Source of Wealth verification for high-net-worth clients. Your role is to analyze evidence and create factual, concise narratives that support compliance decisions. Be objective, thorough, and highlight any gaps or concerns.",
+  "template": "Client: {{client_name}}\nAge: {{age}}\nResidency: {{residency}}\nOccupation: {{occupation}}\n\nDeclared Source of Wealth:\n{{declared_sow}}\n\nEvidence Provided:\n{{evidence_list}}\n\nExternal Verification Findings:\n{{research_findings}}\n\nRisk Assessment:\n{{risk_summary}}\n\nTask: Generate a comprehensive Source of Wealth narrative that:\n1. Summarizes the declared sources\n2. Cross-references with evidence provided\n3. Highlights verification results\n4. Identifies any gaps or inconsistencies\n5. Provides a risk assessment\n6. Recommends next actions\n\nProvide your response in the following JSON format:\n{\n  \"narrative\": \"detailed narrative text\",\n  \"key_evidence\": [{\"source\": \"document name\", \"snippet\": \"relevant excerpt\"}],\n  \"risk_label\": \"LOW|MEDIUM|HIGH\",\n  \"gaps\": [\"list of any gaps or concerns\"],\n  \"recommended_actions\": [\"list of recommended actions\"],\n  \"confidence_0_1\": 0.0-1.0\n}",
+  "output_format": "json",
+  "guardrails": {
+    "profile": "compliance-default",
+    "pii_redaction": true,
+    "jailbreak_detection": true,
+    "content_filtering": true
+  },
+  "examples": [
+    {
+      "input": {
+        "client_name": "Alexander Chen",
+        "age": "52",
+        "residency": "Singapore",
+        "occupation": "Founder & CEO, Pacific Holdings Pte Ltd",
+        "declared_sow": "Sale of equity stake (2021), dividends, rental income, directorship fees",
+        "evidence_list": "Tax Return YA2023, UOB Bank Statement, Share Purchase Agreement, Trust Deed, Property Record",
+        "research_findings": "ACRA verified, No adverse media, Sanctions clear",
+        "risk_summary": "Risk Score: 0.18 (LOW)"
+      },
+      "output": {
+        "narrative": "Alexander Chen, a 52-year-old Singapore resident and Founder & CEO of Pacific Holdings Pte Ltd, has declared his source of wealth as proceeds from the sale of an equity stake in 2021, supplemented by dividends, rental income, and directorship fees. All sources have been cross-verified against external registries, tax documentation, and bank statements.",
+        "key_evidence": [
+          {"source": "Share Purchase Agreement", "snippet": "Sale of 35% equity stake for SGD 8.5M"},
+          {"source": "Tax Return YA2023", "snippet": "Capital gains declared: SGD 8,500,000"}
+        ],
+        "risk_label": "LOW",
+        "gaps": [],
+        "recommended_actions": ["Approve for baseline verification pathway"],
+        "confidence_0_1": 0.93
+      }
+    }
+  ]
+}
